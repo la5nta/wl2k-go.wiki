@@ -1,6 +1,4 @@
-# Building cmd/wl2k from source
-
-## Ubuntu Desktop (14.04.2 LTS)
+# Ubuntu Desktop (14.04.2 LTS)
 
 These are the instructions to set up the build environment, build and install
 cmd/wl2k.
