@@ -15,7 +15,7 @@ echo 'export PATH=$PATH:$GOPATH/bin' >> ~/.bashrc
 source ~/.bashrc
 
 # Install external dependencies
-sudo apt-get install -y libhamlib-dev libax25-dev libreadline-dev
+sudo apt-get install -y libhamlib-dev libax25-dev
 
 # Fetch source (and dependencies)
 go get -v -d github.com/la5nta/wl2k-go/cmd/wl2k
@@ -58,7 +58,7 @@ echo 'export PATH=$PATH:$GOPATH/bin' >> ~/.bashrc
 source ~/.bashrc
 
 # Install external dependencies
-sudo apt-get install -y libhamlib-dev libax25-dev libreadline-dev
+sudo apt-get install -y libhamlib-dev libax25-dev
 
 # Fetch source (and dependencies)
 go get -v -d github.com/la5nta/wl2k-go/cmd/wl2k
