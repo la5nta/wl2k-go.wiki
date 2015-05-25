@@ -1,61 +1,94 @@
-# Ubuntu Desktop (14.04.2 LTS)
+# Building from source
 
 These are the instructions to set up the build environment, build and install
 cmd/wl2k.
 
-It should be very (if not identical) on Debian Jessie.
-
-Fire up a local terminal...
-
-#### Install Go 1.4 (and tools for fetching packages)
+#### Ubuntu Desktop (14.04.2 LTS) or Debian Jessie
 ```bash
-sudo apt-get install -y golang git mercurial subversion
-```
+# Install Go and tools for fetching package sources
+sudo apt-get install -y golang git mercurial subversion make patch
 
-#### Setup GOPATH
-```bash
+# Setup GOPATH
 mkdir ~/go
 echo 'export GOPATH=$HOME/go' >> ~/.bashrc
 echo 'export PATH=$PATH:$GOPATH/bin' >> ~/.bashrc
 source ~/.bashrc
-```
 
-#### Install external dependencies
-```bash
-sudo apt-get install libhamlib-dev libax25-dev libreadline-dev
-```
+# Install external dependencies
+sudo apt-get install -y libhamlib-dev libax25-dev libreadline-dev
 
-#### Fetch source (and dependencies)
-```bash
-go get -d github.com/la5nta/wl2k-go/cmd/wl2k
-```
+# Fetch source (and dependencies)
+go get -v -d github.com/la5nta/wl2k-go/cmd/wl2k
 
-#### Fetch and patch LZHUF
-```bash
+# Fetch and patch LZHUF
 cd $GOPATH/src/github.com/la5nta/wl2k-go/lzhuf; make; cd -
-```
 
-#### OPTIONAL: Run the tests
-```bash
+# OPTIONAL: Run the tests
 go test github.com/la5nta/wl2k-go/...
-```
 
-#### Build and install cmd/wl2k
-```bash
+# Build and install cmd/wl2k
 go install -v -tags libax25 github.com/la5nta/wl2k-go/cmd/wl2k
 ```
 
-#### Initial run (to generate configuration file and mailbox directory)
+#### Debian Wheezy
+Wheezy only provides Go 1.0 (which is too old), so you will have to install Go from upstream.
+
 ```bash
+# Install tools for fetching package sources
+sudo apt-get install -y git mercurial subversion make patch wget
+
+# Download the latest Go binary release for Linux from https://golang.org/dl
+# ie:
+wget https://storage.googleapis.com/golang/go1.4.2.linux-amd64.tar.gz
+
+# Install it
+sudo tar -C /usr/local -xzf go1.4.2.linux-amd64.tar.gz
+
+# Update your PATH
+echo 'export PATH=$PATH:/usr/local/go/bin' >> ~/.bashrc
+
+# Verify the installation
+go version
+
+# Setup GOPATH
+mkdir ~/go
+echo 'export GOPATH=$HOME/go' >> ~/.bashrc
+echo 'export PATH=$PATH:$GOPATH/bin' >> ~/.bashrc
+source ~/.bashrc
+
+# Install external dependencies
+sudo apt-get install -y libhamlib-dev libax25-dev libreadline-dev
+
+# Fetch source (and dependencies)
+go get -v -d github.com/la5nta/wl2k-go/cmd/wl2k
+
+# Fetch and patch LZHUF
+cd $GOPATH/src/github.com/la5nta/wl2k-go/lzhuf; make; cd -
+
+# OPTIONAL: Run the tests
+go test github.com/la5nta/wl2k-go/...
+
+# Build and install cmd/wl2k
+go install -v -tags libax25 github.com/la5nta/wl2k-go/cmd/wl2k
+```
+  
+
+# Quick start
+###
+```bash
+# Initial run to generate configuration file and mailbox directory
 wl2k
+
+# Edit configuration file. Set at least mycall and locator.
+nano ~/.wl2k/config.json
+
+# Run your first email exchange
+wl2k -connect telnet
+
+# Run wl2k -help for more options...
 ```
 
-#### Edit configuration file. Set at least mycall and locator.
-```bash
-gedit ~/.wl2k/config.json
-```
-
-Mine looks like this:
+## Example configuration file
 ```json
 {
   "mycall": "LA5NTA",
@@ -92,9 +125,4 @@ Mine looks like this:
     "*/30 * * * *": "connect ax25:LA1B-10"
   }
 }
-```
-
-#### Run your first email exchange using "telnet" as the connection method
-```bash
-wl2k -connect telnet
 ```
