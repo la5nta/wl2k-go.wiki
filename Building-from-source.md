@@ -46,6 +46,7 @@ sudo tar -C /usr/local -xzf go1.4.2.linux-amd64.tar.gz
 
 # Update your PATH
 echo 'export PATH=$PATH:/usr/local/go/bin' >> ~/.bashrc
+source ~/.bashrc
 
 # Verify the installation
 go version
