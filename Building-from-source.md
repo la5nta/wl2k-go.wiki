@@ -86,7 +86,11 @@ nano ~/.wl2k/config.json
 # Run your first email exchange
 wl2k -connect telnet
 
-# Run wl2k -help for more options...
+# Run interactive mode
+wl2k -interactive # HINT: type 'help'
+
+# Start the http server (on port 8080)
+wl2k -http :8080 # Go to http://localhost:8080/ in your browser
 ```
 
 ## Example configuration file
