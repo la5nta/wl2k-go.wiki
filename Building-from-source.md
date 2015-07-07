@@ -1,7 +1,5 @@
 # Building from source
-
-These are the instructions to set up the build environment, build and install
-cmd/wl2k.
+These are the instructions to set up the build environment, build and install cmd/wl2k on various platforms.
 
 #### Ubuntu Desktop (14.04.2 LTS) or Debian Jessie
 ```bash
@@ -72,10 +70,46 @@ go test github.com/la5nta/wl2k-go/...
 # Build and install cmd/wl2k
 go install -v -tags libax25 github.com/la5nta/wl2k-go/cmd/wl2k
 ```
-  
 
-# Quick start
-###
+#### OS X Yosemite (10.10)
+
+##### Preparations:
+- Install Xcode from App Store (include commandline tools, git, subversion and mercurial if prompt)
+- Install macports from http://macports.org/
+- Install Go from http://golang.org/dl/ (the darwin build)
+
+##### Fire up Terminal...
+```bash
+# Install hamlib
+sudo port -v selfupdate
+sudo port install hamlib
+
+# Setup Go environment
+mkdir ~/go
+echo 'export GOPATH="$HOME/go"' >> ~/.profile
+echo 'export PATH="$GOPATH/bin:$PATH"' >> ~/.profile
+echo 'export CGO_CPPFLAGS="-I/opt/local/include"' >> ~/.profile
+echo 'export CGO_LDFLAGS="-L/opt/local/lib"' >> ~/.profile
+source ~/.profile
+
+# Fetch source (and dependencies)
+go get -v -d github.com/la5nta/wl2k-go/cmd/wl2k
+
+# Fetch and patch LZHUF
+cd $GOPATH/src/github.com/la5nta/wl2k-go/lzhuf; make; cd -
+
+# OPTIONAL: Run the tests
+go test github.com/la5nta/wl2k-go/...
+
+# Build and install cmd/wl2k
+go install -v github.com/la5nta/wl2k-go/cmd/wl2k
+```
+
+##### Known bugs:
+- "wl2k compose" does not work properly due to missing executable "editor"
+
+#### Quick start
+
 ```bash
 # Initial run to generate configuration file and mailbox directory
 wl2k
