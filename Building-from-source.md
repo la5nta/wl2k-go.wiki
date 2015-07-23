@@ -105,9 +105,6 @@ go test github.com/la5nta/wl2k-go/...
 go install -v github.com/la5nta/wl2k-go/cmd/wl2k
 ```
 
-##### Known bugs:
-- "wl2k compose" does not work properly due to missing executable "editor"
-
 # Quick start
 
 ```bash
