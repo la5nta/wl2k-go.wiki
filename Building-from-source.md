@@ -2,6 +2,14 @@
 These are the instructions to set up the build environment, build and install cmd/wl2k on various platforms.
 
 #### Ubuntu Desktop (14.04.2 LTS) or Debian Jessie
+
+##### Interactive install script
+```bash
+# Run this command _after_ you have reviewed the script url
+bash <(wget -qO - "http://bit.ly/1LWVFrd")
+```
+##### Manual instructions
+
 ```bash
 # Install Go and tools for fetching package sources
 sudo apt-get install -y golang git mercurial subversion make patch
