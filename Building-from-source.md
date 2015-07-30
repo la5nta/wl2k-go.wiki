@@ -133,6 +133,9 @@ wl2k http # Go to http://localhost:8080/ in your browser.
 ```
 
 ## Example configuration file
+
+See http://godoc.org/github.com/LA5NTA/wl2k-go/cmd/wl2k/cfg for detailed documentation.
+
 ```json
 {
   "mycall": "LA5NTA",
