@@ -122,6 +122,9 @@ wl2k
 # Edit configuration file. Set at least mycall and locator.
 nano ~/.wl2k/config.json
 
+# List all commands
+wl2k help
+
 # Run your first email exchange
 wl2k connect telnet
 
