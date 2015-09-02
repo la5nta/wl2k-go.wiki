@@ -1,5 +1,5 @@
 # Building from source
-These are the instructions to set up the build environment, build and install cmd/wl2k on various platforms.
+These are the instructions to set up the build environment, build and install cmd/wl2k (the client application) on various platforms.
 
 #### Ubuntu Desktop (14.04.2 LTS) or Debian Jessie
 
