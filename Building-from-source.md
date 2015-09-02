@@ -12,7 +12,7 @@ bash <(wget -qO - "http://bit.ly/1LWVFrd")
 
 ```bash
 # Install Go and tools for fetching package sources
-sudo apt-get install -y golang git mercurial subversion make patch
+sudo apt-get install -y golang git subversion make patch
 
 # Setup GOPATH
 mkdir ~/go
@@ -41,7 +41,7 @@ Wheezy only provides Go 1.0 (which is too old), so you will have to install Go f
 
 ```bash
 # Install tools for fetching package sources
-sudo apt-get install -y git mercurial subversion make patch wget
+sudo apt-get install -y git subversion make patch wget
 
 # Download the latest Go binary release for Linux from https://golang.org/dl
 # ie:
@@ -82,7 +82,7 @@ go install -v -tags libax25 github.com/la5nta/wl2k-go/cmd/wl2k
 #### OS X Yosemite (10.10)
 
 ##### Preparations:
-- Install Xcode from App Store (include commandline tools, git, subversion and mercurial if prompt)
+- Install Xcode from App Store (include commandline tools, git, subversion if prompt)
 - Install macports from http://macports.org/
 - Install Go from http://golang.org/dl/ (the darwin build)
 
