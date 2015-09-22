@@ -33,7 +33,7 @@ cd $GOPATH/src/github.com/la5nta/wl2k-go/lzhuf; make; cd -
 go test github.com/la5nta/wl2k-go/...
 
 # Build and install cmd/wl2k
-go install -v -tags libax25 github.com/la5nta/wl2k-go/cmd/wl2k
+go install -v -tags libax25 -tags libhamlib github.com/la5nta/wl2k-go/cmd/wl2k
 ```
 
 #### Debian Wheezy
@@ -76,7 +76,7 @@ cd $GOPATH/src/github.com/la5nta/wl2k-go/lzhuf; make; cd -
 go test github.com/la5nta/wl2k-go/...
 
 # Build and install cmd/wl2k
-go install -v -tags libax25 github.com/la5nta/wl2k-go/cmd/wl2k
+go install -v -tags libax25 -tags libhamlib github.com/la5nta/wl2k-go/cmd/wl2k
 ```
 
 #### OS X Yosemite (10.10)
@@ -110,7 +110,7 @@ cd $GOPATH/src/github.com/la5nta/wl2k-go/lzhuf; make; cd -
 go test github.com/la5nta/wl2k-go/...
 
 # Build and install cmd/wl2k
-go install -v github.com/la5nta/wl2k-go/cmd/wl2k
+go install -v -tags libhamlib github.com/la5nta/wl2k-go/cmd/wl2k
 ```
 
 # Quick start
@@ -148,9 +148,8 @@ See http://godoc.org/github.com/LA5NTA/wl2k-go/cmd/wl2k/cfg for detailed documen
   "listen": ["telnet", "ax25", "winmor"],
   "hamlib_rigs": {
     "ft897": {
-      "rig_model": 123,
-      "tty_path": "/dev/rfcomm0",
-      "baudrate": 4800
+      "network": "tcp",
+      "address": "localhost:4532"
     }
   },
   "ax25": {
