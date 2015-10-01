@@ -33,7 +33,7 @@ cd $GOPATH/src/github.com/la5nta/wl2k-go/lzhuf; make; cd -
 go test github.com/la5nta/wl2k-go/...
 
 # Build and install cmd/wl2k
-go install -v -tags libax25 -tags libhamlib github.com/la5nta/wl2k-go/cmd/wl2k
+go install -v -tags "libax25 libhamlib" github.com/la5nta/wl2k-go/cmd/wl2k
 ```
 
 #### Debian Wheezy
@@ -76,7 +76,7 @@ cd $GOPATH/src/github.com/la5nta/wl2k-go/lzhuf; make; cd -
 go test github.com/la5nta/wl2k-go/...
 
 # Build and install cmd/wl2k
-go install -v -tags libax25 -tags libhamlib github.com/la5nta/wl2k-go/cmd/wl2k
+go install -v -tags "libax25 libhamlib" github.com/la5nta/wl2k-go/cmd/wl2k
 ```
 
 #### OS X Yosemite (10.10)
