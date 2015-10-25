@@ -81,7 +81,7 @@ go install -v -tags "libax25 libhamlib" github.com/la5nta/wl2k-go/cmd/wl2k
 
 #### OS X Yosemite (10.10)
 
-##### Preparations:
+##### Preparations
 - Install Xcode from App Store (include commandline tools, git, subversion if prompt)
 - Install macports from http://macports.org/
 - Install Go from http://golang.org/dl/ (the darwin build)
@@ -112,6 +112,34 @@ go test github.com/la5nta/wl2k-go/...
 # Build and install cmd/wl2k
 go install -v -tags libhamlib github.com/la5nta/wl2k-go/cmd/wl2k
 ```
+
+#### Windows
+
+You'll need a bash environment with git, go, gcc, make and patch available. This is how I did it:
+
+##### Preparations
+- Install mingw (http://www.mingw.org/download/installer). (Include msys-base, mingw32-base and msys-make)
+- Install Go (Follow [this tutorial](http://www.wadewegner.com/2014/12/easy-go-programming-setup-for-windows/) - you don't need Mercurial but git is required)
+
+##### Open git bash
+```bash
+# Setup PATH to include MinGW (including msys)
+export PATH="$PATH:/c/MinGW/bin:/c/MinGW/msys/1.0/bin"
+
+# Fetch source (and dependencies)
+go get -v -d github.com/la5nta/wl2k-go/cmd/wl2k
+
+# Fetch and patch LZHUF
+cd $GOPATH/src/github.com/la5nta/wl2k-go/lzhuf; make; cd -
+
+# OPTIONAL: Run the tests
+go test github.com/la5nta/wl2k-go/...
+
+# Build and install cmd/wl2k
+go install -v github.com/la5nta/wl2k-go/cmd/wl2k
+```
+
+Your newly compiled binary is installed to %GOPATH%/bin/wl2k.
 
 # Quick start
 
