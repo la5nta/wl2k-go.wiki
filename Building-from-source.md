@@ -170,10 +170,12 @@ See http://godoc.org/github.com/LA5NTA/wl2k-go/cmd/wl2k/cfg for detailed documen
 ```json
 {
   "mycall": "LA5NTA",
+  "secure_login_password": "my_not_so_secret_password",
   "auxiliary_addresses": ["LE1OF"],
   "locator": "JP20qe",
-  "connect_defaults": ["ax25:LA1B-10", "winmor:LA3F@5350", "telnet"],
-  "listen": ["telnet", "ax25", "winmor"],
+  "connect_aliases": {
+    "offgrid": ["ax25:LA1B-10", "winmor:LA1B@5310", "winmor:LA3F@5350", "winmor:LA1J@5352"]
+  },
   "hamlib_rigs": {
     "ft897": {
       "network": "tcp",
@@ -188,9 +190,22 @@ See http://godoc.org/github.com/LA5NTA/wl2k-go/cmd/wl2k/cfg for detailed documen
       "destination": "IDENT"
     }
   },
+  "serial-tnc": {
+    "path": "/dev/ttyUSB0",
+    "baudrate": 9600,
+    "type": "Kenwood"
+  },
   "winmor": {
-    "addr": "localhost:8500",
+    "addr": "la5nta.local.mesh:8500",
     "inbound_bandwidth": 500,
+    "rig": "ft897",
+    "ptt_ctrl": false
+  },
+  "ardop": {
+    "addr": "localhost:8515",
+    "arq_bandwidth": {"Forced":false, "Max":500},
+    "beacon_interval": 0,
+    "cwid_enabled": true,
     "rig": "ft897",
     "ptt_ctrl": false
   },
@@ -199,7 +214,7 @@ See http://godoc.org/github.com/LA5NTA/wl2k-go/cmd/wl2k/cfg for detailed documen
     "password": ""
   },
   "schedule": {
-    "*/30 * * * *": "connect ax25:LA1B-10"
+    "*/30 * * * *": "connect offgrid"
   }
 }
 ```
