@@ -143,6 +143,8 @@ Your newly compiled binary is installed to %GOPATH%/bin/wl2k.
 
 # Quick start
 
+See [https://github.com/LA5NTA/wl2k-go/wiki/Getting-started-with-cmd-wl2k](Getting started with cmd/wl2k) for more a more detailed guide.
+
 ```bash
 # Initial run to generate configuration file and mailbox directory
 wl2k
