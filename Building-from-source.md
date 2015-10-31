@@ -92,7 +92,8 @@ source ~/.profile
 go get -u -v -tags libhamlib github.com/la5nta/wl2k-go/cmd/wl2k
 
 # OPTIONAL: Run the tests
-go test github.com/la5nta/wl2k-go/...```
+go test github.com/la5nta/wl2k-go/...
+```
 
 #### Windows
 
