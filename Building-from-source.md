@@ -112,7 +112,8 @@ export PATH="$PATH:/c/MinGW/bin:/c/MinGW/msys/1.0/bin"
 go get -u -v github.com/la5nta/wl2k-go/cmd/wl2k
 
 # OPTIONAL: Run the tests
-go test github.com/la5nta/wl2k-go/...```
+go test github.com/la5nta/wl2k-go/...
+```
 
 Your newly compiled binary is installed to %GOPATH%/bin/wl2k.
 
