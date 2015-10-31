@@ -12,7 +12,7 @@ bash <(wget -qO - "http://bit.ly/1LWVFrd")
 
 ```bash
 # Install Go and tools for fetching package sources
-sudo apt-get install -y golang git subversion make patch
+sudo apt-get install -y golang git subversion
 
 # Setup GOPATH
 mkdir ~/go
@@ -35,7 +35,7 @@ Wheezy only provides Go 1.0 (which is too old), so you will have to install Go f
 
 ```bash
 # Install tools for fetching package sources
-sudo apt-get install -y git subversion make patch wget
+sudo apt-get install -y git subversion wget
 
 # Download the latest Go binary release for Linux from https://golang.org/dl
 # ie:
@@ -96,10 +96,10 @@ go test github.com/la5nta/wl2k-go/...```
 
 #### Windows
 
-You'll need a bash environment with git, go, gcc, make and patch available. This is how I did it:
+You'll need a bash environment with git, go and gcc available. This is how I did it:
 
 ##### Preparations
-- Install mingw (http://www.mingw.org/download/installer). (Include msys-base, mingw32-base and msys-make)
+- Install mingw (http://www.mingw.org/download/installer). (Include msys-base and mingw32-base)
 - Install Go (Follow [this tutorial](http://www.wadewegner.com/2014/12/easy-go-programming-setup-for-windows/) - you don't need Mercurial but git is required)
 
 ##### Open git bash
