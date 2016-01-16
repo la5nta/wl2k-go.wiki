@@ -1,9 +1,5 @@
-cmd/wl2k (the client application) runs without problems on a Raspberry Pi (tested on Pi 1 model B).
+cmd/wl2k (the client application) runs without problems on a Raspberry Pi (tested on Pi 1 model B and Pi 2).
 
-Keep in mind that the build process requires a fair amount of memory.
+Keep in mind that the build process requires a fair amount of memory, so it's recommended that users [download a binary release](https://github.com/la5nta/wl2k-go/releases).
 
-I recommend you install Raspbian 8 (Jessie) and add some extra swap space through USB storage before attempting to build the project on the device.
-
-See [Building from source](https://github.com/LA5NTA/wl2k-go/wiki/Building-from-source) for build instructions for Debian Jessie.
-
-WINMOR TNC will (unfortunately) not run on a Raspberry Pi.
+WINMOR TNC will (unfortunately) not run on a Raspberry Pi, but ARDOPc and AX.25 are supported.
