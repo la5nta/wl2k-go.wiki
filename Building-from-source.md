@@ -1,6 +1,8 @@
 # Building from source
 These are the instructions to set up the build environment, build and install cmd/wl2k (the client application) on various platforms.
 
+If you are not planning to do any modifications to the source-code or plan on running wl2k-go on some experimental platform, it is highly recommended that users [download a binary release](https://github.com/la5nta/wl2k-go/releases).
+
 #### Ubuntu Desktop (14.04.2 LTS) or Debian Jessie
 
 ##### Interactive install script
